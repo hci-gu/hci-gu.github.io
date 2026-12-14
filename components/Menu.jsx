@@ -6,6 +6,8 @@ import { availableLocales } from '../lib/state'
 import Image from 'next/image'
 import { isMobile, middleContent, mobile, tablet } from '../lib/utils/layout'
 import { useRouter } from 'next/router'
+import { localizedPath } from '../lib/utils/locale.mjs'
+import { useLocale } from '../lib/utils/use-locale'
 import { useAtomValue } from 'jotai'
 import { MenuOutlined } from '@ant-design/icons'
 import { useDisclosure } from '@mantine/hooks'
@@ -142,7 +144,9 @@ const Menu = () => {
   const [opened, { open, close }] = useDisclosure(false)
 
   const router = useRouter()
-  const locale = router.locale === 'sv' ? 'sv' : 'en'
+  const language = useLocale()
+  const locale = language === 'sv' ? 'sv' : 'en'
+  const currentPath = localizedPath(router.asPath.split(/[?#]/)[0], 'en-US').replace(/\/$/, '') || '/'
 
   return (
     <Header>
@@ -166,9 +170,10 @@ const Menu = () => {
           <MobileMenuContent>
             {routes.map((route) => (
               <MobileMenuLink
-                isActive={route.href === router.asPath}
+                key={route.href}
+                isActive={route.href === currentPath}
                 onClick={() => close()}
-                href={route.href}
+                href={localizedPath(route.href, language)}
               >
                 {route.label[locale]}
               </MobileMenuLink>
@@ -178,7 +183,7 @@ const Menu = () => {
       </>
       <Links>
         {routes.map((route) => (
-          <StyledLink isActive={route.href === router.asPath} href={route.href}>
+          <StyledLink key={route.href} isActive={route.href === currentPath} href={localizedPath(route.href, language)}>
             {route.label[locale]}
           </StyledLink>
         ))}
@@ -187,16 +192,11 @@ const Menu = () => {
         <NativeSelect
           w={128}
           data={availableLocales}
-          value={router.locale ?? availableLocales[0].value}
+          value={language}
           radius="xl"
           onChange={(e) => {
-            router.push(
-              {
-                pathname: router.pathname,
-              },
-              undefined,
-              { locale: e.target.value }
-            )
+            // Load the exported document, including its language metadata.
+            window.location.assign(localizedPath(router.asPath, e.target.value))
           }}
         />
       </div>

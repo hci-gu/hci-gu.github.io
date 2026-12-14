@@ -1,41 +1,99 @@
 # hci-gu.github.io
-Github pages organization site.
 
-Contentful pages use Next.js incremental static regeneration (ISR). Each page and
-language is generated at build time and cached for one hour. The first visit after
-that interval serves the cached page and triggers a background refresh; failed
-refreshes keep the last successful page. The footer is part of that cached data,
-and browsers no longer query Contentful directly. Publications use the same hourly
-refresh. Dynamic CMS slugs are generated on first request with blocking fallback;
-missing slugs are cached as 404s for an hour so newly published pages can appear.
+The HCI group website is a static Next.js export. Published page content and
+Contentful images are saved in this repository. Visitors and normal builds do
+not call Contentful. Content changes become visible after an explicit refresh,
+build, and deployment.
 
-Set `CONTENTFUL_ACCESS_TOKEN` when building and running the app. The existing
-`NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN` name remains supported as a fallback, but the
-server-only name is preferred. For Docker builds, pass the token as a BuildKit
-secret (with `CONTENTFUL_ACCESS_TOKEN` already set in the build environment):
+## Build and preview
+
+Use Node.js 22 and pnpm 7.33.7 (the lockfile uses pnpm 7's format):
 
 ```sh
-docker build --secret id=contentful_access_token,env=CONTENTFUL_ACCESS_TOKEN -t hci-site .
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start
 ```
 
-Also supply the token to the running Kubernetes container for regeneration.
-Next.js must be able to write its `.next` cache directory; the Docker image runs
-as the existing `nextjs` user and owns that directory. Each replica maintains its
-own cache, so refresh traffic scales with replica count, and generated runtime
-cache entries are lost when a pod is replaced. No shared cache is configured.
-The legacy `/api/cms/index` endpoint remains available and uncached; site pages
-no longer use it.
+The build checks the snapshot and asset checksums, then writes HTML, CSS,
+JavaScript, page data, and assets to `out/`. Preview at
+[localhost:3000](http://localhost:3000). `pnpm dev` also reads the saved snapshot.
+No credentials are needed for these commands.
 
-Run the CMS data tests with `node --test tests/cms.test.mjs` and verify production
-page generation with `npm run build` (requires access to Contentful and the
-publication service).
+English URLs remain `/people`, etc. Swedish URLs remain `/sv/people`, etc.
+Thin modules in `pages/sv/` reuse the existing page components and pass the
+locale to the snapshot loader. When adding a page, add its Swedish module and
+update `lib/content/routes.mjs` if applicable. CMS-only slugs are enumerated from
+the snapshot with `fallback: false`; unknown URLs never query the CMS.
 
-For offline integration checks using synthetic CMS/publication data:
+## Refresh content
+
+When Contentful reads are available, set `CONTENTFUL_ACCESS_TOKEN` in `.env.local`
+or the shell environment, then run:
 
 ```sh
-CONTENTFUL_ACCESS_TOKEN=fixture-token NODE_OPTIONS="--require=$PWD/tests/fixtures/cms.cjs" npm run build
-node tests/isr.mjs
+pnpm content:sync
+pnpm build
+pnpm test
+pnpm test:static
 ```
 
-This generates a test-only `.next` build. Rebuild with real credentials before
-running or deploying the site; never deploy the fixture build.
+The refresh retrieves published content in both languages, enumerates CMS text
+page slugs with pagination, fetches the existing publication list, and downloads
+referenced Contentful assets into `public/cms-assets/`. Repeated CMS requests and
+asset URLs are deduplicated. A failed or partial response stops the refresh and
+leaves the last successful `content/snapshot.json` untouched. There is no network
+fallback during a build. The legacy `NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN` variable
+is accepted only by this refresh command for existing local setups.
+
+Commit the updated snapshot and its assets together. Assets use content hashes
+and old files are retained, so an interrupted refresh cannot invalidate the
+previous snapshot. Only published site data belongs in the snapshot; credentials
+stay in ignored environment files.
+
+The initial snapshot was recovered from the live site's cached page data on
+20 October 2026 because Contentful returned HTTP 402. It contains all 32 CMS-backed
+English/Swedish routes defined in the repository, including footers and the
+publication list, plus 63 downloaded assets. No additional CMS-only URLs were
+identified from the recovered content or by the site owner. Contentful's complete
+slug inventory was unavailable during recovery; the next successful refresh
+will enumerate it. Source metadata is recorded in the snapshot.
+
+## Deploy
+
+The Docker build packages `out/` into an unprivileged Nginx image listening on
+port 3000. It needs no CMS secret at build time or runtime. Existing Kubernetes
+Service and OpenShift Route settings can be retained. The deployment manifest
+contains no Contentful environment variables.
+
+```sh
+docker buildx build --push \
+  --tag registry.k8s.gu.se/appademin/hci.gu.se:2.3.4-static \
+  --platform=linux/amd64 .
+kubectl apply -f deploy/web.yaml
+```
+
+`deploy/nginx.conf` serves extensionless URLs and localized 404 pages. Only hashed
+JavaScript and content assets receive long-lived cache headers. `/api/cms/index`
+has been removed and returns 404. Browser interactions remain available; external
+demo iframes and Google Fonts still use their original external hosts.
+
+## Verification
+
+```sh
+pnpm content:check
+pnpm test
+CONTENTFUL_ACCESS_TOKEN= NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN= \
+  NEXT_TELEMETRY_DISABLED=1 \
+  NODE_OPTIONS="--require=$PWD/tests/no-network.cjs" pnpm build
+pnpm test:static
+```
+
+The network-disabled build blocks external fetch/HTTP requests. The existing
+Google Fonts optimization may report that it skipped its optional download;
+fonts still load in the browser. The static checks verify all routes, exact
+snapshot page data, local image/script files, asset responses, language metadata,
+404 behavior, and the absence of ISR and blocking fallback.
+
+The existing lint configuration has no installed ESLint toolchain; Next.js
+reports this during builds. It is separate from the static export checks.

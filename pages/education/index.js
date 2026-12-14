@@ -1,7 +1,6 @@
-import { getCMSData, REVALIDATE_SECONDS } from '../../lib/server/cms'
+import { getPageProps } from '../../lib/server/cms'
 import styled from '@emotion/styled'
 import Education from '../../components/Education'
-import { INDEX_QUERY } from '../../lib/utils/queries'
 import { middleContent, mobile } from '../../lib/utils/layout'
 
 const Container = styled.div`
@@ -32,17 +31,5 @@ export default function ({ content }) {
 }
 
 export async function getStaticProps(context) {
-  const data = await getCMSData(
-    INDEX_QUERY,
-    '5BaRlonhLZbVN59DVybNWF',
-    context.locale
-  )
-
-  return {
-    revalidate: REVALIDATE_SECONDS,
-    props: {
-      footer: data.footer ?? null,
-      content: data,
-    },
-  }
+  return getPageProps('/education', context.locale)
 }

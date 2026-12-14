@@ -10,6 +10,7 @@ import {
 import { ArrowRightOutlined } from '@ant-design/icons'
 import { Carousel } from '@mantine/carousel'
 import Image from 'next/image'
+import LocalizedLink from '../LocalizedLink'
 
 const Container = styled.div``
 
@@ -115,9 +116,9 @@ const Project = ({
       <div>
         <h3>{title}</h3>
         {renderRichText(description)}
-        <a href={link} target="_blank" aria-label={labelForUri(link)}>
+        <LocalizedLink href={link} target="_blank" aria-label={labelForUri(link)}>
           {linkDescription ?? 'Läs mer'} <ArrowRightOutlined />
-        </a>
+        </LocalizedLink>
       </div>
       <ImageContainer device={device}>
         <Image

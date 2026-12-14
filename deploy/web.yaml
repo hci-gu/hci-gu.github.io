@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: hci-gu-se
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: hci-gu-se
+    template:
+        metadata:
+            labels:
+                app: hci-gu-se
+        spec:
+            containers:
+                - name: hci-gu-se
+                  image: 'registry.k8s.gu.se/appademin/hci.gu.se:2.3.4-static'
+                  ports:
+                      - containerPort: 3000
+                        name: web
+                        protocol: TCP
+                  imagePullPolicy: Always
+                  readinessProbe:
+                      httpGet:
+                          path: /
+                          port: web
+                      periodSeconds: 5
+                      timeoutSeconds: 2
+                      failureThreshold: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: hci-gu-se-service
+spec:
+    selector:
+        app: hci-gu-se
+    ports:
+        - protocol: TCP
+          port: 3000
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+    name: hci-gu-se
+    annotations:
+        kubernetes.io/tls-acme: 'true'
+spec:
+    host: hci.gu.se
+    to:
+        kind: Service
+        name: hci-gu-se-service
+        weight: 100
+    port:
+        targetPort: 3000
+    tls:
+        termination: edge
+        insecureEdgeTerminationPolicy: Redirect
+    wildcardPolicy: None

@@ -1,9 +1,6 @@
-import { getCMSData, getFooter, REVALIDATE_SECONDS } from '../../lib/server/cms'
+import { getPageProps, getTextPagePaths } from '../../lib/server/cms'
 import styled from '@emotion/styled'
-import { INDEX_QUERY, TEXT_PAGE_QUERY } from '../../lib/utils/queries'
 import { middleContent, mobile, renderRichText } from '../../lib/utils/layout'
-import Team from '../../components/Team'
-import TextPage from '../../components/TextPage'
 
 const Container = styled.div`
   font-family: 'Manrope';
@@ -25,36 +22,9 @@ export default function ({ content }) {
 }
 
 export async function getStaticProps(context) {
-  const { slug } = context.params
-
-  const data = await getCMSData(
-    TEXT_PAGE_QUERY,
-    slug[0],
-    context.locale,
-    'slug'
-  )
-
-  if (data.items.length === 0) {
-    return {
-      notFound: true,
-      revalidate: REVALIDATE_SECONDS,
-    }
-  }
-
-  const { items } = data
-  const item = items[0]
-  const { content } = item
-
-  return {
-    revalidate: REVALIDATE_SECONDS,
-    props: {
-      footer: await getFooter(context.locale),
-      content,
-    },
-  }
+  return getPageProps(`/${context.params.slug.join('/')}`, context.locale)
 }
 
-// Generate CMS routes on first request, then cache each path and locale.
-export async function getStaticPaths() {
-  return { paths: [], fallback: 'blocking' }
+export async function getStaticPaths(context = {}) {
+  return getTextPagePaths(context.locale)
 }

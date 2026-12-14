@@ -1,6 +1,5 @@
-import { getCMSData, REVALIDATE_SECONDS } from '../../lib/server/cms'
+import { getPageProps } from '../../lib/server/cms'
 import styled from '@emotion/styled'
-import { INDEX_QUERY, PROJECTS_QUERY } from '../../lib/utils/queries'
 import { middleContent, mobile } from '../../lib/utils/layout'
 import ProjectShowcase from '../../components/ProjectShowcase'
 import { Masonry } from 'react-plock'
@@ -49,31 +48,5 @@ export default function ({ content }) {
 }
 
 export async function getStaticProps(context) {
-  const data = await getCMSData(
-    INDEX_QUERY,
-    '5BaRlonhLZbVN59DVybNWF',
-    context.locale
-  )
-  const tags = new Set()
-  const projects = data.projectsCollection.items.map((p) => {
-    p.tags = p.tagsCollection.items.map((t) => t.name)
-    delete p.tagsCollection
-
-    return p
-  })
-  projects.sort((a, b) => new Date(b.date) - new Date(a.date))
-
-  projects.forEach((p) => {
-    p.tags.forEach((t) => {
-      tags.add(t)
-    })
-  })
-
-  return {
-    revalidate: REVALIDATE_SECONDS,
-    props: {
-      footer: data.footer ?? null,
-      content: { ...data, projects, tags: Array.from(tags) },
-    },
-  }
+  return getPageProps('/projects', context.locale)
 }

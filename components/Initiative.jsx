@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
-import { useRouter } from 'next/router'
+import { useLocale } from '../lib/utils/use-locale'
+import LocalizedLink from './LocalizedLink'
 import { mobile, renderRichText, smallLaptop } from '../lib/utils/layout'
 
 const Container = styled.div`
@@ -176,7 +177,7 @@ const Initiative = ({
   image,
   description,
 }) => {
-  const router = useRouter()
+  const locale = useLocale()
 
   return (
     <Container align={align}>
@@ -191,9 +192,9 @@ const Initiative = ({
       </TextHeader>
       <TextContainer align={align}>
         {renderRichText(description)}
-        <a href={linkTo}>
-          {router.locale == 'en-US' ? 'Read more' : 'Läs mer'} <Arrow />
-        </a>
+        <LocalizedLink href={linkTo}>
+          {locale === 'en-US' ? 'Read more' : 'Läs mer'} <Arrow />
+        </LocalizedLink>
       </TextContainer>
     </Container>
   )

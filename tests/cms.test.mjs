@@ -1,91 +1,130 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
+import { pageProps, textPagePaths, validateSnapshot } from '../lib/content/snapshot.mjs'
+import { localizedPath, localeForPath } from '../lib/utils/locale.mjs'
+import { localizeAssets, saveSnapshot, verifyAssets } from '../scripts/content-assets.mjs'
+import { syncContent } from '../scripts/sync-content.mjs'
+import * as queries from '../lib/content/queries.mjs'
 
-const moduleURL = (source) =>
-  `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`
-const queries = moduleURL(await readFile(new URL('../lib/utils/queries.js', import.meta.url), 'utf8'))
-const source = await readFile(new URL('../lib/server/cms.js', import.meta.url), 'utf8')
-const { getCMSData, getCMSPageProps, getFooter } = await import(
-  moduleURL(source.replace("'../utils/queries'", JSON.stringify(queries)))
-)
+const snapshot = JSON.parse(await readFile(new URL('../content/snapshot.json', import.meta.url), 'utf8'))
 
-test('CMS data used by ISR', async (t) => {
-  const originalFetch = globalThis.fetch
-  const originalToken = process.env.CONTENTFUL_ACCESS_TOKEN
-  const originalPublicToken = process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN
-  t.after(() => {
-    globalThis.fetch = originalFetch
-    for (const [key, value] of Object.entries({
-      CONTENTFUL_ACCESS_TOKEN: originalToken,
-      NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN: originalPublicToken,
-    })) {
-      if (value === undefined) delete process.env[key]
-      else process.env[key] = value
+test('saved content covers every required page in both languages', () => {
+  validateSnapshot(snapshot)
+  for (const locale of ['en-US', 'sv']) {
+    for (const route of Object.keys(snapshot.pages[locale])) {
+      const result = pageProps(snapshot, route, locale)
+      assert.equal(result.props.locale, locale)
+      assert.equal(result.revalidate, undefined)
+      assert.deepEqual(result.props.footer, snapshot.pages[locale][route].footer)
     }
-  })
-  process.env.CONTENTFUL_ACCESS_TOKEN = 'test-server-token'
-  process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN = 'test-legacy-token'
+  }
+})
 
-  await t.test('uses the server token and forwards slug and locale', async () => {
-    globalThis.fetch = async (url, options) => {
-      assert.match(url, /^https:\/\/graphql.contentful.com\//)
-      assert.equal(options.headers.Authorization, 'Bearer test-server-token')
-      assert.deepEqual(JSON.parse(options.body), {
-        query: 'query', variables: { slug: 'about', locale: 'sv' },
-      })
-      return Response.json({ data: { textPageCollection: { items: [] } } })
-    }
-    assert.deepEqual(await getCMSData('query', 'about', 'sv', 'slug'), { items: [] })
-  })
+test('missing content fails closed and page transformations cannot mutate the snapshot', () => {
+  assert.throws(() => pageProps(snapshot, '/missing'), /snapshot is missing/)
+  const first = pageProps(snapshot, '/')
+  first.props.content.title = 'changed'
+  assert.notEqual(pageProps(snapshot, '/').props.content.title, 'changed')
+  const incomplete = structuredClone(snapshot)
+  delete incomplete.pages.sv['/people']
+  assert.throws(() => validateSnapshot(incomplete), /Missing snapshot content/)
+})
 
-  await t.test('throws for failed or partial responses so ISR keeps the old page', async () => {
-    for (const response of [
-      new Response('', { status: 429 }),
-      Response.json({ data: { textPage: { name: 'partial' } }, errors: [{ message: 'failed' }] }),
-      Response.json({ data: { textPage: null } }),
-      Response.json({}),
-    ]) {
-      globalThis.fetch = async () => response
-      await assert.rejects(getCMSData('query', 'id'))
-    }
+test('nested CMS routes are enumerated, and unknown URLs never use blocking fallback', () => {
+  const content = structuredClone(snapshot)
+  content.textPageSlugs.sv = ['research/example']
+  content.pages.sv['/research/example'] = { content: { json: {} } }
+  validateSnapshot(content)
+  assert.deepEqual(textPagePaths(content, 'sv'), {
+    paths: [{ params: { slug: ['research', 'example'] } }], fallback: false,
   })
+  content.textPageSlugs.sv = ['../escape']
+  assert.throws(() => validateSnapshot(content), /Invalid CMS slug/)
+})
 
-  await t.test('returns localized content and footer in hourly page props', async () => {
+test('language links retain the route, query and anchor and do not rewrite assets', () => {
+  assert.equal(localizedPath('/people?tag=hci#team', 'sv'), '/sv/people?tag=hci#team')
+  assert.equal(localizedPath('/sv/research/example?x=1#details', 'en-US'), '/research/example?x=1#details')
+  assert.equal(localizedPath('/', 'sv'), '/sv')
+  assert.equal(localizedPath('/sv', 'en-US'), '/')
+  for (const href of ['/cms-assets/photo.jpg', '/img/map.png', 'https://gu.se', 'mailto:test@gu.se', '#section']) {
+    assert.equal(localizedPath(href, 'sv'), href)
+  }
+  assert.equal(localeForPath('/sv/people'), 'sv')
+  assert.equal(localeForPath('/sven'), 'en-US')
+})
+
+test('asset localization deduplicates downloads and verifies the stored bytes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'hci-assets-'))
+  try {
     let requests = 0
-    globalThis.fetch = async (_, options) => {
+    const url = 'https://images.ctfassets.net/space/photo/test.png'
+    const result = await localizeAssets({ a: url, b: { url }, c: '//images.ctfassets.net/space/photo/test.png' }, join(root, 'public/cms-assets'), async () => {
       requests++
-      const { query, variables } = JSON.parse(options.body)
-      assert.equal(variables.locale, 'sv')
-      return Response.json({ data: query === 'project-query'
-        ? { project: { name: 'Swedish project' } }
-        : { webContent: { footer: { title: 'Swedish footer' } } } })
-    }
-    assert.deepEqual(await getCMSPageProps({ locale: 'sv' }, 'project-query', 'id'), {
-      props: { content: { name: 'Swedish project' }, footer: { title: 'Swedish footer' } },
-      revalidate: 3600,
+      return new Response('test image bytes')
     })
-    assert.equal(requests, 2)
-  })
+    assert.equal(requests, 1)
+    assert.equal(result.pages.a, result.pages.b.url)
+    assert.equal(result.pages.a, result.pages.c)
+    await verifyAssets(result, root)
+    await saveSnapshot({ original: true }, root)
+    await assert.rejects(localizeAssets({ url }, join(root, 'public/cms-assets'), async () => new Response('', { status: 402 })), /Asset download failed/)
+    assert.deepEqual(JSON.parse(await readFile(join(root, 'content/snapshot.json'))), { original: true })
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
 
-  await t.test('selects the Appademin footer', async () => {
-    globalThis.fetch = async (_, options) => {
+test('refresh paginates slugs, deduplicates CMS reads, saves assets, and preserves the last snapshot on errors', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'hci-sync-'))
+  const calls = []
+  const footer = { title: 'Contact', content: { json: {} } }
+  try {
+    const fetchContent = async (url, options) => {
+      if (url.includes('ctfassets.net')) return new Response('image bytes')
+      if (url.includes('gup-server')) return Response.json({ publications: [{ id: 42 }] })
       const { query, variables } = JSON.parse(options.body)
-      assert.match(query, /appademin\(/)
-      assert.equal(variables.id, '1e2oEtgX80ZRIyYdbacVkO')
-      return Response.json({ data: { appademin: { footer: { title: 'Appademin' } } } })
+      calls.push({ query, variables })
+      let value
+      if (query === queries.INDEX_QUERY) {
+        value = { title: variables.locale, footer, projectsCollection: { items: [
+          { title: 'Project', tagsCollection: { items: [{ name: 'HCI' }] }, image: { url: 'https://images.ctfassets.net/test.png' } },
+        ] } }
+      } else if (query === queries.FOOTER_APPADEMIN_QUERY) {
+        value = { footer }
+      } else if (query === queries.TEXT_PAGE_SLUGS_QUERY) {
+        value = variables.skip === 0
+          ? { total: 101, items: [{ slug: 'nested/example' }, ...Array(99).fill({ slug: null })] }
+          : { total: 101, items: [{ slug: 'second-page' }] }
+      } else if (query === queries.TEXT_PAGE_QUERY) {
+        value = { items: [{ content: { json: { value: variables.slug } } }] }
+      } else {
+        value = { name: 'Content', content: { json: {} } }
+      }
+      return Response.json({ data: { result: value } })
     }
-    assert.deepEqual(await getFooter('en-US', 'appademin'), { title: 'Appademin' })
-  })
-
-  await t.test('supports the existing token name and fails when both are missing', async () => {
-    delete process.env.CONTENTFUL_ACCESS_TOKEN
-    globalThis.fetch = async (_, options) => {
-      assert.equal(options.headers.Authorization, 'Bearer test-legacy-token')
-      return Response.json({ data: { textPage: { name: 'Page' } } })
+    const saved = await syncContent({ root, token: 'test', fetchContent, log: () => {} })
+    validateSnapshot(saved)
+    await verifyAssets(saved, root)
+    assert.equal(saved.assets.length, 1)
+    assert.deepEqual(saved.textPageSlugs.sv, ['nested/example', 'second-page'])
+    assert.deepEqual(saved.pages.sv['/'].content.tags, ['HCI'])
+    assert.deepEqual(saved.pages.sv['/publications'].publications, [{ id: 42 }])
+    assert.equal(calls.filter(({ query }) => query === queries.INDEX_QUERY).length, 2)
+    assert.equal(calls.filter(({ query }) => query === queries.TEXT_PAGE_BY_ID_QUERY).length, 12)
+    assert.deepEqual(calls.filter(({ query }) => query === queries.TEXT_PAGE_SLUGS_QUERY).map(({ variables }) => variables.skip), [0, 100, 0, 100])
+    const original = await readFile(join(root, 'content/snapshot.json'), 'utf8')
+    for (const failure of [
+      () => new Response('', { status: 402 }),
+      () => Response.json({ data: { result: {} }, errors: [{ message: 'partial' }] }),
+    ]) {
+      await assert.rejects(syncContent({ root, token: 'test', fetchContent: async () => failure(), log: () => {} }))
+      assert.equal(await readFile(join(root, 'content/snapshot.json'), 'utf8'), original)
     }
-    await getCMSData('query', 'id')
-    delete process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN
-    await assert.rejects(getCMSData('query', 'id'), /access token is required/)
-  })
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
 })

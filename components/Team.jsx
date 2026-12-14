@@ -70,7 +70,7 @@ const ProfileContainer = styled(Paper)`
     height: auto;
   }
 
-  > p {
+  > .biography {
     width: 100%;
     height: 100%;
     margin-left: 116px;
@@ -83,7 +83,7 @@ const ProfileContainer = styled(Paper)`
   }
 `
 
-const PersonContainer = styled.div`
+const PersonContainer = styled.a`
   position: absolute;
   /* background-color: white; */
   top: -30px;
@@ -136,42 +136,37 @@ const BorderHider = styled.div`
 
 const Person = ({ name, role, description, image, website }) => {
   return (
-    <a href={website}>
-      <ProfileContainer radius="md" withBorder p="lg">
-        <PersonContainer>
-          <div>
-            <Image
-              src={image.url}
-              alt={image.description}
-              width={56}
-              height={56}
-              style={{
-                borderRadius: 56,
-              }}
-              objectFit="cover"
-            />
-            <BorderHider />
-          </div>
-          <strong>{name}</strong>
-          <span>{role}</span>
-        </PersonContainer>
-        {description && <p>{renderRichText(description)}</p>}
-      </ProfileContainer>
-    </a>
+    <ProfileContainer radius="md" withBorder p="lg">
+      <PersonContainer href={website}>
+        <div>
+          <Image
+            src={image.url}
+            alt={image.description}
+            width={56}
+            height={56}
+            style={{
+              borderRadius: 56,
+            }}
+            objectFit="cover"
+          />
+          <BorderHider />
+        </div>
+        <strong>{name}</strong>
+        <span>{role}</span>
+      </PersonContainer>
+      {description && <div className="biography">{renderRichText(description)}</div>}
+    </ProfileContainer>
   )
 }
 
 const Team = ({ title, subtitle, description, membersCollection }) => {
-  const shuffledMembers = [...membersCollection.items].sort(
-    () => Math.random() - 0.5
-  )
   return (
     <Container>
       <Background />
       <h2>{title}</h2>
       <People>
-        {shuffledMembers.map((p, i) => (
-          <Person {...p} key={`Person_${i}`} />
+        {membersCollection.items.map((p) => (
+          <Person {...p} key={p.name} />
         ))}
       </People>
     </Container>

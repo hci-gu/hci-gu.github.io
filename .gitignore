@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local credentials and verification artifacts
+.env
+output/
+.playwright-cli/
+content/.snapshot-*.tmp
+
+# macOS
+**/.DS_Store

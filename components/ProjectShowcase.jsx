@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 import { laptopMedium, renderRichText, smallLaptop } from '../lib/utils/layout'
 import Tags from './Tags'
+import LocalizedLink from './LocalizedLink'
 import { useAtomValue } from 'jotai'
 import { hoveredTagAtom } from '../lib/state'
 
@@ -89,7 +90,7 @@ const ProjectShowcase = ({
       style={{ opacity: !hoveredTag || hoveredTagInTags ? 1 : 0.25 }}
     >
       {image && (
-        <a href={link}>
+        <LocalizedLink href={link}>
           <img
             src={image.url}
             alt={image.description}
@@ -97,13 +98,13 @@ const ProjectShowcase = ({
               padding: imageIsSvg(image) ? 8 : 0,
             }}
           ></img>
-        </a>
+        </LocalizedLink>
       )}
       <Text>
         {title && (
-          <a href={link}>
+          <LocalizedLink href={link}>
             <h3>{title}</h3>
-          </a>
+          </LocalizedLink>
         )}
         {description && renderRichText(description)}
         <Footer>

@@ -1,5 +1,6 @@
 import { Global, css } from '@emotion/react'
 import Document, { Head, Html, Main, NextScript } from 'next/document'
+import { localeForPath } from '../lib/utils/locale.mjs'
 
 export const globalStyles = (
   <Global
@@ -29,7 +30,7 @@ export const globalStyles = (
 export default class _Document extends Document {
   render() {
     return (
-      <Html>
+      <Html lang={localeForPath(this.props.__NEXT_DATA__.page)}>
         {globalStyles}
         <Head>
           <link rel="preconnect" href="https://fonts.gstatic.com" />

@@ -3,7 +3,7 @@ import { desktop, tablet, renderRichText } from '../../lib/utils/layout'
 import HeroBackground from './HeroBackground'
 import Image from 'next/image'
 import { Button } from '@mantine/core'
-import Link from 'next/link'
+import LocalizedLink from '../LocalizedLink'
 
 const Container = styled.div``
 
@@ -128,9 +128,9 @@ const Hero = ({ title, introduction, callToAction, callToActionHref }) => {
         <TextContent>
           <Title>{title}</Title>
           <Description>{renderRichText(introduction ?? {})}</Description>
-          <a href={callToActionHref}>
+          <LocalizedLink href={callToActionHref}>
             <CTAButton>{callToAction}</CTAButton>
-          </a>
+          </LocalizedLink>
         </TextContent>
         <ImageContainer>
           <Phone
@@ -139,9 +139,9 @@ const Hero = ({ title, introduction, callToAction, callToActionHref }) => {
             width={300}
             alt="Phone with screenshot of WFH Movement application."
           />
-          <Link href="/wfh-movement">
+          <LocalizedLink href="/wfh-movement">
             App utvecklad av Appademin, läs mer på /wfh-movement.
-          </Link>
+          </LocalizedLink>
         </ImageContainer>
       </Content>
     </Container>

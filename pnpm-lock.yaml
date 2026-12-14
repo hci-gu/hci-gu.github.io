@@ -13,6 +13,7 @@ specifiers:
   '@mantine/core': ^6.0.14
   '@mantine/hooks': ^6.0.14
   '@mantine/next': ^6.0.22
+  '@next/env': 14.2.5
   '@react-three/drei': ^9.111.2
   '@react-three/fiber': ^8.17.5
   '@react-three/flex': ^1.0.1
@@ -81,6 +82,7 @@ dependencies:
   urql: 4.1.0_n5nbr57pacuzlkqz7pg2arww6q
 
 devDependencies:
+  '@next/env': 14.2.5
   less: 4.2.0
   react-snap: 1.23.0
   resize-observer-polyfill: 1.5.1
@@ -839,7 +841,6 @@ packages:
 
   /@next/env/14.2.5:
     resolution: {integrity: sha512-/zZGkrTOsraVfYjGP8uM0p6r0BDT6xWpkjdVbcz66PJVSpwXX3yNiRycxAuDfBKGWBrZBXRuK/YVlkNgxHGwmA==}
-    dev: false
 
   /@next/swc-darwin-arm64/14.2.5:
     resolution: {integrity: sha512-/9zVxJ+K9lrzSGli1///ujyRfon/ZneeZ+v4ptpiPoOU+GKZnm8Wj8ELWU1Pm7GHltYRBklmXMTUqM/DqQ99FQ==}
