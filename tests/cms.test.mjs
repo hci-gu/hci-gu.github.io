@@ -3,6 +3,7 @@ import { readFile, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { LOCALES, TEXT_PAGES } from '../lib/content/routes.mjs'
 import { pageProps, textPagePaths, validateSnapshot } from '../lib/content/snapshot.mjs'
 import { localizedPath, localeForPath } from '../lib/utils/locale.mjs'
 import { localizeAssets, saveSnapshot, verifyAssets } from '../scripts/content-assets.mjs'
@@ -114,7 +115,13 @@ test('refresh paginates slugs, deduplicates CMS reads, saves assets, and preserv
     assert.deepEqual(saved.pages.sv['/'].content.tags, ['HCI'])
     assert.deepEqual(saved.pages.sv['/publications'].publications, [{ id: 42 }])
     assert.equal(calls.filter(({ query }) => query === queries.INDEX_QUERY).length, 2)
-    assert.equal(calls.filter(({ query }) => query === queries.TEXT_PAGE_BY_ID_QUERY).length, 12)
+    const textRequests = calls.filter(({ query }) => query === queries.TEXT_PAGE_BY_ID_QUERY)
+    const pageIds = new Set(Object.values(TEXT_PAGES))
+    for (const locale of LOCALES) {
+      const ids = textRequests.filter(({ variables }) => variables.locale === locale).map(({ variables }) => variables.id)
+      assert.equal(ids.length, pageIds.size)
+      assert.deepEqual(new Set(ids), pageIds)
+    }
     assert.deepEqual(calls.filter(({ query }) => query === queries.TEXT_PAGE_SLUGS_QUERY).map(({ variables }) => variables.skip), [0, 100, 0, 100])
     const original = await readFile(join(root, 'content/snapshot.json'), 'utf8')
     for (const failure of [

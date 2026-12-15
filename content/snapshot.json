@@ -5,7 +5,16 @@
     "type": "deployed-site-recovery",
     "origin": "https://hci.gu.se",
     "buildId": "dyR_vxPg5sICOrBB6MKQ-",
-    "routeDiscovery": "Repository routes and content links; owner reported no additional known CMS URLs. CMS inventory unavailable (HTTP 402)."
+    "routeDiscovery": "Repository routes and content links; owner reported no additional known CMS URLs. CMS inventory unavailable (HTTP 402).",
+    "additionalContent": {
+      "type": "contentful",
+      "space": "j07xal62e1un",
+      "retrievedAt": "2026-12-15T12:34:47.913Z",
+      "routes": [
+        "/screen-time/privacy-policy",
+        "/swedeheart/privacy-policy"
+      ]
+    }
   },
   "pages": {
     "en-US": {
@@ -19681,6 +19690,670 @@
           "title": "Get in touch"
         }
       },
+      "/screen-time/privacy-policy": {
+        "content": {
+          "name": "Screentime privacy policy",
+          "content": {
+            "json": {
+              "data": {},
+              "content": [
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "Privacy policy",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "heading-2"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "We are duty-bound to protect your integrity. This document describes what information Screentime collects via the app and how it uses the information collected. This privacy policy applies to the app.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The app is part of a research project conducted by researchers at Sahlgrenska together with the department of Applied IT at University of Gothenburg. The purpose of the study is to see how screen time affects sleep.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "Data collection",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "heading-2"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The term ‘personal data’ refers to any information relating to an identified or identifiable natural person. The apps treats all personal data according to the General Data Protection Regulation (GDPR).",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The apps collects demographic data collected through a form, and screen time ( number of seconds of active usage, no detailed information about apps ) data gathered from the phone. The apps collects this data in the following scenarios:",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "content": [
+                        {
+                          "data": {},
+                          "content": [
+                            {
+                              "data": {},
+                              "marks": [],
+                              "value": "When you, as a user, through the app answer the daily questionnaire.",
+                              "nodeType": "text"
+                            }
+                          ],
+                          "nodeType": "paragraph"
+                        }
+                      ],
+                      "nodeType": "list-item"
+                    },
+                    {
+                      "data": {},
+                      "content": [
+                        {
+                          "data": {},
+                          "content": [
+                            {
+                              "data": {},
+                              "marks": [],
+                              "value": "(Android only) When you, as a user, choose to give access to your screen time data. And after giving this access screentime data is automatically synced.",
+                              "nodeType": "text"
+                            }
+                          ],
+                          "nodeType": "paragraph"
+                        }
+                      ],
+                      "nodeType": "list-item"
+                    },
+                    {
+                      "data": {},
+                      "content": [
+                        {
+                          "data": {},
+                          "content": [
+                            {
+                              "data": {},
+                              "marks": [],
+                              "value": "(iOS only) When you, as a user uploads selected screenshots of your screen time.",
+                              "nodeType": "text"
+                            }
+                          ],
+                          "nodeType": "paragraph"
+                        }
+                      ],
+                      "nodeType": "list-item"
+                    }
+                  ],
+                  "nodeType": "unordered-list"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "All data is stored securely on servers within the European Union (EU) and not shared with third parties.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "You can request to delete your data from within the app as long as it is installed on your device. You may also request a copy of your data by emailing sebastian.andreasson@ait.gu.se together with a unique identifier found on the settings screen of the app.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The lawful basis for processing the data is that of consent.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "You are welcome to contact us about the personal data that the apps holds about you (",
+                      "nodeType": "text"
+                    },
+                    {
+                      "data": {
+                        "uri": "mailto:sebastian.andreasson@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "data": {},
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "value": "sebastian.andreasson@ait.gu.se",
+                          "nodeType": "text"
+                        }
+                      ],
+                      "nodeType": "hyperlink"
+                    },
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": ").\n\nThe personal data controller is University of Gothenburg. Contact to the data protection officer is ",
+                      "nodeType": "text"
+                    },
+                    {
+                      "data": {
+                        "uri": "mailto:dataskydd@gu.se"
+                      },
+                      "content": [
+                        {
+                          "data": {},
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "value": "dataskydd@gu.se",
+                          "nodeType": "text"
+                        }
+                      ],
+                      "nodeType": "hyperlink"
+                    },
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": ", or phone +46-31-786 00 00.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                }
+              ],
+              "nodeType": "document"
+            },
+            "links": {
+              "assets": {
+                "block": []
+              }
+            }
+          }
+        },
+        "footer": {
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Alexandra Weilenmann",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "E-mail:",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "\n",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:alexandra.weilenmann@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "alexandra.weilenmann@ait.gu.se",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Hus Patricia\n",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Forskningsgången 6\n417 56 Göteborg",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "title": "Get in touch"
+        }
+      },
+      "/swedeheart/privacy-policy": {
+        "content": {
+          "name": "Swedeheart privacy policy",
+          "content": {
+            "json": {
+              "data": {},
+              "content": [
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "Privacy policy",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "heading-2"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "Swedeheart are duty-bound to protect your integrity. This document describes what information Swedeheart collects via the app and how it uses the information collected. This privacy policy applies to the app.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The app is part of a research project conducted by researchers at Sahlgrenska together with the department of Applied IT at University of Gothenburg. The purpose of the project is to investigate how the recovery looks after a heart attack based on physical movement. The uploaded data is used 1) to visualise user data in the app, and 2) for the researchers to analyse how long it takes to recover after a heart attack and how it looks for different people.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "Data collection",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "heading-2"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The term ‘personal data’ refers to any information relating to an identified or identifiable natural person. The apps treats all personal data according to the General Data Protection Regulation (GDPR).",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The apps collects demographic data collected through a form, and activity data (tracked steps) gathered from a source selected by the user. The apps collects this data in the following scenarios:",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "content": [
+                        {
+                          "data": {},
+                          "content": [
+                            {
+                              "data": {},
+                              "marks": [],
+                              "value": "When you, as a user, through the apps choose to provide information about yourself.",
+                              "nodeType": "text"
+                            }
+                          ],
+                          "nodeType": "paragraph"
+                        }
+                      ],
+                      "nodeType": "list-item"
+                    },
+                    {
+                      "data": {},
+                      "content": [
+                        {
+                          "data": {},
+                          "content": [
+                            {
+                              "data": {},
+                              "marks": [],
+                              "value": "When you, as a user, choose to sync your steps data from a selected source with the app.",
+                              "nodeType": "text"
+                            }
+                          ],
+                          "nodeType": "paragraph"
+                        }
+                      ],
+                      "nodeType": "list-item"
+                    }
+                  ],
+                  "nodeType": "unordered-list"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "All data is stored securely on servers within the European Union (EU) and not shared with third parties.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "You may request a copy of your data or have it deleted by emailing sebastian.andreasson@ait.gu.se together with the personal id you signed up with using the app.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "The lawful basis for processing the data is that of consent.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                },
+                {
+                  "data": {},
+                  "content": [
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": "You are welcome to contact us about the personal data that the apps holds about you (",
+                      "nodeType": "text"
+                    },
+                    {
+                      "data": {
+                        "uri": "mailto:sebastian.andreasson@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "data": {},
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "value": "sebastian.andreasson@ait.gu.se",
+                          "nodeType": "text"
+                        }
+                      ],
+                      "nodeType": "hyperlink"
+                    },
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": ").\n\nThe personal data controller is University of Gothenburg. Contact to the data protection officer is ",
+                      "nodeType": "text"
+                    },
+                    {
+                      "data": {
+                        "uri": "mailto:dataskydd@gu.se"
+                      },
+                      "content": [
+                        {
+                          "data": {},
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "value": "dataskydd@gu.se",
+                          "nodeType": "text"
+                        }
+                      ],
+                      "nodeType": "hyperlink"
+                    },
+                    {
+                      "data": {},
+                      "marks": [],
+                      "value": ", or phone +46-31-786 00 00.",
+                      "nodeType": "text"
+                    }
+                  ],
+                  "nodeType": "paragraph"
+                }
+              ],
+              "nodeType": "document"
+            },
+            "links": {
+              "assets": {
+                "block": []
+              }
+            }
+          }
+        },
+        "footer": {
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Alexandra Weilenmann",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "E-mail:",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "\n",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:alexandra.weilenmann@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "alexandra.weilenmann@ait.gu.se",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Hus Patricia\n",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Forskningsgången 6\n417 56 Göteborg",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "title": "Get in touch"
+        }
+      },
       "/404": {
         "footer": {
           "content": {
@@ -39135,6 +39808,730 @@
             }
           },
           "name": "RullaPå Privacy policy"
+        },
+        "footer": {
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Alexandra Weilenmann",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "E-mail:",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "\n",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:alexandra.weilenmann@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "alexandra.weilenmann@ait.gu.se",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Hus Patricia\n",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Forskningsgången 6\n417 56 Göteborg",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "title": "Kontakta oss"
+        }
+      },
+      "/screen-time/privacy-policy": {
+        "content": {
+          "name": "Screentime privacy policy",
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "heading-2",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Sekretesspolicy",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Vi har en skyldighet att skydda din integritet. Detta dokument beskriver vilken information Screentime samlar in via appen och hur den informationen används. Denna integritetspolicy gäller för appen.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Appen är en del av ett forskningsprojekt som genomförs av forskare vid Sahlgrenska tillsammans med institutionen för Tillämpad IT vid Göteborgs universitet. Syftet med studien är att undersöka hur skärmtid påverkar sömn.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "heading-3",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Datainsamling",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Begreppet ”personuppgifter” avser all information som kan hänföras till en identifierad eller identifierbar fysisk person. Appen behandlar alla personuppgifter i enlighet med dataskyddsförordningen (GDPR).",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Appen samlar in demografiska uppgifter genom ett formulär, samt skärmtidsdata (antal sekunder av aktiv användning, ingen detaljerad information om appar) från telefonen. Appen samlar in denna data i följande situationer:",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "unordered-list",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "list-item",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "paragraph",
+                          "data": {},
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "När du som användare besvarar det dagliga frågeformuläret i appen.",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "list-item",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "paragraph",
+                          "data": {},
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "(Endast Android) När du som användare väljer att ge åtkomst till din skärmtidsdata. Efter att du har gett åtkomst synkroniseras skärmtidsdata automatiskt.",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "list-item",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "paragraph",
+                          "data": {},
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "(Endast iOS) När du som användare väljer att ladda upp skärmdumpar på din skärmtid.",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "All data lagras säkert på servrar inom Europeiska unionen (EU) och delas inte med tredje part.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Du kan begära att din data raderas från appen så länge den är installerad på din enhet. Du kan också begära en kopia av din data genom att skicka e-post till ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "sebastian.andreasson@ait.gu.se",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " tillsammans med den unika identifierare som finns på appens inställningssida.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Den rättsliga grunden för behandlingen av data är samtycke.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Du är välkommen att kontakta oss angående de personuppgifter som appen har om dig (",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:sebastian.andreasson@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "sebastian.andreasson@ait.gu.se",
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ")).",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Personuppgiftsansvarig är ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Göteborgs universitet",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ". Kontakt till dataskyddsombudet: ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:dataskydd@gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "dataskydd@gu.se",
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ", eller telefon ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "+46-31-786 00 00",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ".",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            "links": {
+              "assets": {
+                "block": []
+              }
+            }
+          }
+        },
+        "footer": {
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Alexandra Weilenmann",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "E-mail:",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "\n",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:alexandra.weilenmann@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "alexandra.weilenmann@ait.gu.se",
+                          "marks": [],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Hus Patricia\n",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Forskningsgången 6\n417 56 Göteborg",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "title": "Kontakta oss"
+        }
+      },
+      "/swedeheart/privacy-policy": {
+        "content": {
+          "name": "Swedeheart privacy policy",
+          "content": {
+            "json": {
+              "nodeType": "document",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "heading-2",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Sekretesspolicy",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Swedeheart är skyldiga att skydda din personliga integritet. Detta dokument beskriver vilken information Swedeheart samlar in via appen och hur den insamlade informationen används. Denna sekretesspolicy gäller för appen.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Appen är en del av ett forskningsprojekt som genomförs av forskare vid Sahlgrenska i samarbete med Institutionen för tillämpad IT vid Göteborgs universitet. Syftet med projektet är att undersöka hur återhämtningen ser ut efter en hjärtinfarkt baserat på fysisk rörelse. De uppladdade uppgifterna används 1) för att visualisera användardata i appen, och 2) för att forskarna ska kunna analysera hur lång tid det tar att återhämta sig efter en hjärtinfarkt och hur återhämtningen ser ut för olika personer.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "heading-2",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Datainsamling",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Begreppet ”personuppgifter” avser all information som rör en identifierad eller identifierbar fysisk person. Appen behandlar alla personuppgifter i enlighet med dataskyddsförordningen (GDPR).",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Appen samlar in demografiska uppgifter via ett formulär samt aktivitetsdata (registrerade steg) som hämtas från en källa som användaren själv väljer. Appen samlar in dessa uppgifter i följande situationer:",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "unordered-list",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "list-item",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "paragraph",
+                          "data": {},
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "När du som användare väljer att lämna information om dig själv via appen.",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "list-item",
+                      "data": {},
+                      "content": [
+                        {
+                          "nodeType": "paragraph",
+                          "data": {},
+                          "content": [
+                            {
+                              "nodeType": "text",
+                              "value": "När du som användare väljer att synkronisera dina steguppgifter från en vald källa till appen.",
+                              "marks": [],
+                              "data": {}
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "All data lagras säkert på servrar inom Europeiska unionen (EU) och delas inte med tredje part.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Du kan begära en kopia av dina uppgifter eller få dem raderade genom att mejla sebastian.andreasson@ait.gu.se tillsammans med det personnummer du registrerade dig med i appen.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Den rättsliga grunden för behandlingen av uppgifterna är samtycke.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                },
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Du kan kontakta oss om de personuppgifter som apparna har om dig via: ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:sebastian.andreasson@ait.gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "sebastian.andreasson@ait.gu.se",
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ".\n\nPersonuppgiftsansvarig är Göteborgs universitet. Kontakt till dataskyddsombudet är ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "hyperlink",
+                      "data": {
+                        "uri": "mailto:dataskydd@gu.se"
+                      },
+                      "content": [
+                        {
+                          "nodeType": "text",
+                          "value": "dataskydd@gu.se",
+                          "marks": [
+                            {
+                              "type": "underline"
+                            }
+                          ],
+                          "data": {}
+                        }
+                      ]
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": ", eller telefon +46-31-786 00 00.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            "links": {
+              "assets": {
+                "block": []
+              }
+            }
+          }
         },
         "footer": {
           "content": {
